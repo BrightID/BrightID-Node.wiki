@@ -13,3 +13,6 @@ Official arangodb image: https://hub.docker.com/_/arangodb/
 `docker run -p 8529:8529 -e ARANGO_NO_AUTH=1 -d --name arangodb-instance arangodb`  
 open http://localhost:8529 in your browser
 
+## Foxx Example Services
+https://github.com/arangodb-foxx
+
