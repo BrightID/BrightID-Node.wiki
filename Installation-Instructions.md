@@ -8,7 +8,7 @@ https://docs.arangodb.com/3.2/HTTP/Foxx/Management.html#install-new-service
 https://docs.arangodb.com/3.2/HTTP/Foxx/Configuration.html#update-configuration-options
 
 ## Docker install/setup:
-`docker pull arangodb`  
-`docker run -p 8529:8529 -e ARANGO_NO_AUTH=1 -d --name arangodb-instance arangodb`  
+    docker pull arangodb  
+    docker run -p 8529:8529 -e ARANGO_NO_AUTH=1 -d --name arangodb-instance arangodb  
 open http://localhost:8529 in your browser
 
