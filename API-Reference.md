@@ -1,7 +1,7 @@
 # Current API
 ## The API that reflects the current code is [hosted on swaggerhub here](https://app.swaggerhub.com/apis/brightside/brightside/1.0.0).
 
-# API brainstorm for future versions
+# Possible future versions
 There will be a mix of JSON-RPC and REST APIs, some served by foxx, some by Node.js.
 
 ## Calls from the Brightside mobile client
