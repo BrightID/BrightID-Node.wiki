@@ -1,3 +1,9 @@
+# Current API
+## The API that reflects the current code is [hosted on swaggerhub here](https://app.swaggerhub.com/apis/brightside/brightside/1.0.0).
+
+# API brainstorm for future versions
+There will be a mix of JSON-RPC and REST APIs, some served by foxx, some by Node.js.
+
 ## Calls from the Brightside mobile client
 Each request must be signed and timestamped. The timestamp ensures that if the request is intercepted, it can't be reused, and it establishes the order of create and remove operations affecting the same connection.
 
