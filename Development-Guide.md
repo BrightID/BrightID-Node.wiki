@@ -10,7 +10,7 @@ Select a local directory as a bind mount for the foxx application directory. Thi
 `FOXX_APPS=/home/docker/brightside/arangodb-apps`
 ### `docker run`
 The following command will create a volume named "arangodb" to hold the DB files, so they persist even if the container is removed or updated. It creates a bind mount for the foxx application directory to the above directory, so you can work on the foxx apps outside of docker.
-`docker run -d -e ARANGO_NO_AUTH=1 -e ARANGO_STORAGE_ENGINE=rocksdb -p 8529:8529 -v arangodb:/var/lib/arangodb3 -v /home/docker/brightside/arangodb-apps:/var/lib/arangodb3-apps --name arango arangodb`
+`docker run -d -e ARANGO_NO_AUTH=1 -e ARANGO_STORAGE_ENGINE=rocksdb -p 8529:8529 -v arangodb:/var/lib/arangodb3 -v $FOXX_APPS:/var/lib/arangodb3-apps --name arango arangodb`
 
 ## ArangoDB web interface
 open http://localhost:8529 in your browser
