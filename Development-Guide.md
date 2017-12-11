@@ -18,7 +18,7 @@ docker run -d -e ARANGO_NO_AUTH=1 -e ARANGO_STORAGE_ENGINE=rocksdb -p 8529:8529 
 open http://localhost:8529 in your browser
 
 ### Foxx initial deployment
-Go to "Services" / "Add Service" / "Upload" and upload the zip file from https://github.com/Brightside-Social/brightside-node/tree/master/foxx
+Go to "Services" / "Add Service" / "Upload" and upload the zip file from your local clone of https://github.com/Brightside-Social/brightside-node/tree/master/foxx
 
 ### Foxx app development
 Under "Settings" in the Brightside App, turn on development mode using "Set Development."
@@ -26,7 +26,7 @@ Under "Settings" in the Brightside App, turn on development mode using "Set Deve
 In the [locally bound foxx directory](#local-foxx-directory), navigate to the `_db\_system\brightside\APP` sub-directory.  Make changes to the javascript files, including tests.  To run tests, go to "Settings" and click the beaker icon.  To test the API, go to "API".
 
 ### Pushing Foxx changes to Github
-Under "Settings" in the Brightside App, click "download" to download a .zip file. Unzip it into the https://github.com/Brightside-Social/brightside-node/tree/master/foxx directory overwriting any files already there. Commit and push to Github.
+Under "Settings" in the Brightside App, click "download" to download a .zip file. Unzip it into your local clone of the https://github.com/Brightside-Social/brightside-node/tree/master/foxx directory, overwriting any files already there. Commit and push to Github.
 
 ## Examples to Play With
 ### Foxx Example Services
