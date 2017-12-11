@@ -3,8 +3,11 @@ The purpose of this guide is to help developers establish a brightside-node work
 
 ## Docker install/setup:
 ### ArangoDB-Docker Image
-Official arangodb image: https://hub.docker.com/_/arangodb/  
-`docker pull arangodb`  
+Official arangodb image: https://hub.docker.com/_/arangodb/
+Execute
+```sh
+docker pull arangodb
+```  
 ### Local Foxx Directory
 Select a local directory as a bind mount for the foxx application directory. This directory must exist on your local filesystem. For example:
 `FOXX_APPS=/home/docker/brightside/arangodb-apps`
