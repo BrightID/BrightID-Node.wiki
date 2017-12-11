@@ -3,8 +3,7 @@ The purpose of this guide is to help developers establish a brightside-node work
 
 ## Docker install/setup:
 ### ArangoDB-Docker Image
-Official arangodb image: https://hub.docker.com/_/arangodb/
-Execute
+To pull the official arangodb image from https://hub.docker.com/_/arangodb/ , execute
 ```sh
 docker pull arangodb
 ```  
