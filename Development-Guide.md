@@ -27,6 +27,15 @@ Under "Settings" in the Brightside App, turn on development mode using "Set Deve
 
 In the [locally bound foxx directory](#local-foxx-directory), navigate to the `_db\_system\brightside\APP` sub-directory.  Make changes to the javascript files, including tests.  To run tests, go to "Settings" and click the beaker icon.  To test the API, go to "API".
 
+#### Testing changes in development mode
+
+It's helpful to have three tabs open:
+1. http://localhost:8529/_db/_system/_admin/aardvark/index.html#logs
+1. http://localhost:8529/_db/_system/_admin/aardvark/index.html#service/%2Fbrightside  open to the API tab for testing the API or the Settings tab for running tests
+1. http://localhost:8529/_db/_system/_admin/aardvark/index.html#service/%2Fbrightside
+
+Whenever you make a change, refresh the third tab so it will be picked up.  Then go to the second tab to test your change.  If something doesn't seem right, go to the first tab and check the log for errors.
+
 ### Pushing Foxx changes to Github
 Under "Settings" in the Brightside App, click "download" to download a .zip file. Unzip it into your local clone of the https://github.com/Brightside-Social/brightside-node/tree/master/foxx directory, overwriting any files already there. Commit and push to Github.
 
