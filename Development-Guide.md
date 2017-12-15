@@ -39,15 +39,3 @@ Whenever you make a change, refresh the third tab so it will be picked up.  Then
 ### Pushing Foxx changes to Github
 Under "Settings" in the Brightside App, click "download" to download a .zip file. Unzip it into your local clone of the https://github.com/Brightside-Social/brightside-node/tree/master/foxx directory, overwriting any files already there. Commit and push to Github.
 
-## Examples to Play With
-### Foxx Example Services
-https://github.com/arangodb-foxx  
-After accessing the web client, go to the services tab on the side panel.  
-Click `Add Service`.  
-In the examples tab there are pre-built services to install.  
-
-### Graph Examples
-After accessing the web client, go to the graphs tab on the side panel.  
-Click `Add Graph`.  
-In the examples tab there are a few interesting examples that generate collections for you.  
-
