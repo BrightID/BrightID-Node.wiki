@@ -38,7 +38,8 @@ Whenever you make a change, refresh the third tab so it will be picked up.  Then
 
 ### Pushing Foxx changes to Github
 1. Under "Settings" in the Brightside App, click "download" to download a .zip file.
-1. Navigate to your local clone of the https://github.com/Brightside-Social/brightside-node/tree/master/foxx directory.  1. Delete the existing `brightside_*` directory.
+1. Navigate to your local clone of the https://github.com/Brightside-Social/brightside-node/tree/master/foxx directory.
+1. Delete the existing `brightside_*` directory.
 1. Unzip the .zip file
 1. Commit and push to Github.
 
