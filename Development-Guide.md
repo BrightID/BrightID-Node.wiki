@@ -64,3 +64,5 @@ Whenever you make a change, refresh the third tab so it will be picked up.  Then
 1. Unzip the .zip file to create a new `brightid_*` directory.
 1. Commit and push to Github.
 
+## Resources
+* https://docs.arangodb.com/3.3/Manual/GettingStarted/
