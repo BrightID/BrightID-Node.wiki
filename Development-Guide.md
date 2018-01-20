@@ -22,6 +22,8 @@ open http://localhost:8529 in your browser
 ### Foxx initial deployment
 Go to "Services" / "Add Service" / "Upload" and upload the zip file from your local clone of https://github.com/BrightID/BrightID-Node/tree/master/foxx
 
+For "Mount" use `/brightid`
+
 ### Foxx app development
 Under "Settings" in the BrightID App, turn on development mode using "Set Development."
 
