@@ -34,7 +34,7 @@ Run the following command to restore the collections.
 ```
 arangorestore db
 ```
-It will prompt for a password; just hit `enter` (the container was created with no root password)
+It will prompt for a password; just hit `enter`. (The container was created with no root password.)
 
 ## ArangoDB web interface
 open http://localhost:8529 in your browser
