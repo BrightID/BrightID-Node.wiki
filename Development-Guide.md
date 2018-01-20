@@ -9,7 +9,7 @@ docker pull arangodb
 ```  
 ### Local Foxx Directory
 Select a local directory as a bind mount for the foxx application directory. This directory must exist on your local filesystem. For example:
-`FOXX_APPS=/home/docker/brightid/arangodb-apps`
+`export FOXX_APPS=/home/docker/brightid/arangodb-apps`
 ### `docker run`
 The following command will create a volume named "arangodb" to hold the DB files, so they persist even if the container is removed or updated. It creates a bind mount for the foxx application directory to the [local foxx directory](#local-foxx-directory), so you can work on the foxx apps outside of docker.
 ```sh
