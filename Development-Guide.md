@@ -30,9 +30,11 @@ You should see the `db` directory you just copied
 ```
 ls
 ```
-Running the following command to restore the collections.
-
-
+Run the following command to restore the collections.
+```
+arangorestore db
+```
+It will prompt for a password; just hit `enter` (the container was created with no root password)
 
 ## ArangoDB web interface
 open http://localhost:8529 in your browser
