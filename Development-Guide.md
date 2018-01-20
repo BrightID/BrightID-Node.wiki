@@ -15,6 +15,24 @@ The following command will create a volume named "arangodb" to hold the DB files
 ```sh
 docker run -d -e ARANGO_NO_AUTH=1 -e ARANGO_STORAGE_ENGINE=rocksdb -p 8529:8529 -v arangodb:/var/lib/arangodb3 -v $FOXX_APPS:/var/lib/arangodb3-apps --name arango arangodb
 ```
+## Restore DB from Dump
+In the https://github.com/BrightID/BrightID-Node/tree/master/db directory are the dumps of all the db collection schemas. Copy these into the [$FOXX_APPS directory](#local-foxx-directory) the `db` directory and the `_db` directory will be on the same level.
+
+Enter the container by running 
+```
+docker exec -it arango /bin/bash
+```
+Change directories
+```
+cd /var/lib/arangodb3-apps
+```
+You should see the `db` directory you just copied
+```
+ls
+```
+
+
+
 
 ## ArangoDB web interface
 open http://localhost:8529 in your browser
@@ -27,7 +45,7 @@ For "Mount" use `/brightid`
 ### Foxx app development
 Under "Settings" in the BrightID App, turn on development mode using "Set Development."
 
-In the [locally bound foxx directory](#local-foxx-directory), navigate to the `_db\_system\brightid\APP` sub-directory.  Make changes to the javascript files, including tests.  To run tests, go to "Settings" and click the beaker icon.  To test the API, go to "API".
+In the [$FOXX_APPS directory](#local-foxx-directory), navigate to the `_db\_system\brightid\APP` sub-directory.  Make changes to the javascript files, including tests.  To run tests, go to "Settings" and click the beaker icon.  To test the API, go to "API".
 
 #### Testing changes in development mode
 
