@@ -39,7 +39,7 @@ It will prompt for a password; just hit `enter`. (The container was created with
 open http://localhost:8529 in your browser
 
 ### Foxx initial deployment
-Go to "Services" / "Add Service" / "Upload" and upload the zip file from your local clone of https://github.com/BrightID/BrightID-Node/tree/master/foxx
+Go to "Services" / "Add Service" / "Upload" and upload the zip file from https://github.com/BrightID/BrightID-Node/tree/master/foxx
 
 For "Mount" use `/brightid`
 
