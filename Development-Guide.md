@@ -39,7 +39,7 @@ It will prompt for a password; just hit `enter`. (The container was created with
 open http://localhost:8529 in your browser
 
 ### Foxx initial deployment
-Go to "Services" / "Add Service" / "Upload" and upload the zip file from https://github.com/BrightID/BrightID-Node/tree/master/foxx
+Go to "Services" / "Add Service" / "Upload" and upload the zip file from https://github.com/BrightID/BrightID-Node/tree/master/web_services/foxx
 
 For "Mount" use `/brightid`
 
@@ -59,7 +59,7 @@ Whenever you make a change, refresh the third tab so it will be picked up.  Then
 
 ### Pushing Foxx changes to Github
 1. Under "Settings" in the BrightID App, click "download" to download a .zip file.
-1. Navigate to your local clone of the https://github.com/BrightID/BrightID-Node/tree/master/foxx directory.
+1. Navigate to your local clone of the https://github.com/BrightID/BrightID-Node/tree/master/web_services/foxx directory.
 1. Delete the existing `brightid_*` directory.
 1. Unzip the .zip file to create a new `brightid_*` directory.
 1. Commit and push to Github.
