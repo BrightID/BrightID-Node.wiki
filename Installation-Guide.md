@@ -14,5 +14,5 @@ tar -xvf docker.tar.gz
 cd BrightID-Node-docker
 
 docker-compose pull
-docker-compose up
+docker-compose up -d
 ```
