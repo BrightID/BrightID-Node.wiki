@@ -66,9 +66,18 @@ Whenever you make a change, refresh the third tab so it will be picked up.  Then
 
 ## Running a test server
 ### Building docker images from the latest code
+#### Get the latest code
 ```
 git clone https://github.com/BrightID/BrightID-Node
 cd BrightID-Node
+```
+Or
+```
+cd BrightID-Node
+git pull
+```
+#### build
+```
 docker-compose build
 ```
 ### Running the services
