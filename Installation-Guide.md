@@ -14,3 +14,5 @@ cd BrightID-Node-docker
 docker-compose pull
 docker-compose up -d
 ```
+## Configure firewall
+Port 80 needs to be exposed for clients to be able to connect to the node. Ports 8529 and 3000 are used internally by BrightID-Node, but should not be exposed.
