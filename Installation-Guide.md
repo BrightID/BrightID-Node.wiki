@@ -16,3 +16,9 @@ docker-compose up -d
 ```
 ## Configure firewall
 Port 80 needs to be exposed for clients. Ports 8529 and 3000 are used internally by BrightID-Node, but should not be exposed.
+## System tuning
+Consider running
+```
+sudo sysctl -w vm.max_map_count=4096000
+```
+on a Linux host system. ArangoDB makes extensive use of memory mapped files. [More tuning settings for ArangoDB on Linux](https://docs.arangodb.com/3.4/Manual/Installation/LinuxOSConfiguration.html)
