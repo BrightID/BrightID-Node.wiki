@@ -19,7 +19,7 @@ In the https://github.com/BrightID/BrightID-Node/tree/master/db directory are th
 
 Enter the container by running 
 ```
-docker exec -it arango /bin/bash
+docker exec -it arango /bin/sh
 ```
 Change directories
 ```
