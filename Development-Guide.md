@@ -31,9 +31,15 @@ ls
 ```
 Run the following command to restore the collections.
 ```
-arangorestore db
+arangorestore db/dump
 ```
 It will prompt for a password; just hit `enter`. (The container was created with `ARANGO_NO_AUTH=1`.)
+
+The following output doesn't indicate failure; move on to the next step.
+```
+2019-10-09T18:32:30Z [167] ERROR [cb69f] {restore} could not open data file for collection 'contexts'
+2019-10-09T18:32:30Z [167] INFO [a66e1] {restore} Processed 0 collection(s) in 0.308424 s, read 0 byte(s) from datafiles, sent 0 data batch(es) of 0 byte(s) total size
+```
 
 ## ArangoDB web interface
 open http://localhost:8529 in your browser
