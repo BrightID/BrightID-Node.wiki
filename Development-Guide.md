@@ -31,7 +31,7 @@ ls
 ```
 Run the following command to restore the collections.
 ```
-arangorestore db
+arangorestore db/dumps
 ```
 It will prompt for a password; just hit `enter`. (The container was created with `ARANGO_NO_AUTH=1`.)
 
