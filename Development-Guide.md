@@ -49,6 +49,8 @@ Go to "Services" / "Add Service" / "Upload" and upload the zip file from https:/
 
 For "Mount" use `/brightid`
 
+Under "Settings" in the BrightID App, set the "ip*" setting to "localhost".
+
 ### Foxx app development
 Under "Settings" in the BrightID App, turn on development mode using "Set Development."
 
