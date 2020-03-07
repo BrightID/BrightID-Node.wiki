@@ -1,4 +1,3 @@
-# Installation Guide
 The purpose of this guide is to help BrightID users install and run a new BrightID-Node.
 
 ## Docker install/setup:
