@@ -14,7 +14,13 @@ cd BrightID-Node-docker
 ```sh
 nano config.env
 ```
-Add values for public and private keys. `BN_WS_IP` will be automatically retrieved if left blank.
+`BN_CONSENSUS_PRIVATE_KEY` is the private key for an address on the same network as `BN_CONSENSUS_INFURA_URL`. Make sure the address has enough ETH for gas to write operations to the blockchain.
+
+`BN_WS_PUBLIC_KEY` and `BN_WS_PRIVATE_KEY` are an EdDSA keypair used to sign verifications.
+
+`BN_WS_ETH_PRIVATE_KEY` is the private key for an address that is registered with the [BrightID smart contract](https://github.com/BrightID/BrightID-SmartContract) so that signed verifications can be sent to that contract.
+
+`BN_WS_IP` will be automatically retrieved from an online service if left blank.
 ### Pull and run BrightID Docker images
 ```sh
 docker-compose pull
