@@ -2,7 +2,7 @@
 The purpose of this guide is to help BrightID users install and run a new BrightID-Node.
 
 ## Docker install/setup:
-### Download BrightID-Node docker release
+### Download BrightID-Node-docker release
 ```sh
 wget https://github.com/BrightID/BrightID-Node/archive/docker.tar.gz
 ```
