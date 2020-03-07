@@ -10,6 +10,11 @@ wget https://github.com/BrightID/BrightID-Node/archive/docker.tar.gz
 tar -xvf docker.tar.gz
 cd BrightID-Node-docker
 ```
+### Configure BrightID-Node
+```sh
+nano config.env
+```
+Add values for public and private keys. `BN_WS_IP` will be automatically retrieved if left blank.
 ### Pull and run BrightID Docker images
 ```sh
 docker-compose pull
