@@ -5,12 +5,14 @@ The purpose of this guide is to help BrightID users install and run a new Bright
 ### Download BrightID-Node docker release
 ```sh
 wget https://github.com/BrightID/BrightID-Node/archive/docker.tar.gz
-```  
-### Pull and run BrightID Docker images
+```
+### Extract and change directory
 ```sh
 tar -xvf docker.tar.gz
 cd BrightID-Node-docker
-
+```
+### Pull and run BrightID Docker images
+```sh
 docker-compose pull
 docker-compose up -d
 ```
