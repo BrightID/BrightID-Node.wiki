@@ -20,7 +20,7 @@ nano config.env
 
 `BN_WS_ETH_PRIVATE_KEY` is the private key for an address that is registered with the [BrightID smart contract](https://github.com/BrightID/BrightID-SmartContract) so that signed verifications can be sent to that contract.
 
-`BN_WS_IP` will be automatically retrieved from an online service if left blank.
+`BN_WS_IP` is the node's public IP and will be automatically retrieved from an online service if left blank.
 ### Pull and run BrightID Docker images
 ```sh
 docker-compose pull
