@@ -11,6 +11,9 @@ tar -xvf docker.tar.gz
 cd BrightID-Node-docker
 ```
 ### Configure BrightID-Node
+#### Generate EdDSA keypair
+There are several ways to generate an EdDsa ke
+#### Commands
 ```sh
 nano config.env
 ```
@@ -34,3 +37,13 @@ Consider running
 sudo sysctl -w vm.max_map_count=4096000
 ```
 on a Linux host system. ArangoDB makes extensive use of memory mapped files. [More tuning settings for ArangoDB on Linux](https://docs.arangodb.com/3.4/Manual/Installation/LinuxOSConfiguration.html).
+## Connect to ArangoDB GUI
+### Create an SSH tunnel on your local machine
+On your local machine that has SSH access to the server, run
+```
+ssh -nNTL 3333:localhost:8529 <your-server-address> &
+```
+Now open a browser with the following address:
+```
+http://localhost:3333/
+```
