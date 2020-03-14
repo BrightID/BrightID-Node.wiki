@@ -35,6 +35,8 @@ sudo sysctl -w vm.max_map_count=4096000
 ```
 on a Linux host system. ArangoDB makes extensive use of memory mapped files. [More tuning settings for ArangoDB on Linux](https://docs.arangodb.com/3.4/Manual/Installation/LinuxOSConfiguration.html).
 ## Connect to ArangoDB GUI
+BrightID data can be explored and settings can be configured through ArangoDB's web interface.
+
 ### Create an SSH tunnel on your local machine
 Create a tunnel to any port you like. This example uses port `3333`.
 
