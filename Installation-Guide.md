@@ -51,7 +51,8 @@ http://localhost:3333/
 ```
 ### Useful locations in the ArangoDB interface
 * "Collections" - shows all of the collections in the db
-* "Queries" - explore the graph, and other collections with queries and visualizations
+* "Queries" - explore the graph and other collections with queries and visualizations
 * "Services"
   * API - shows the API endpoints for the BrightID web service
   * Settings - configure settings for the BrightID web service (Can also be edited as constants in [config.env](#configure-brightid-node))
+*  Logs - view warnings and errors
