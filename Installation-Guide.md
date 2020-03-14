@@ -11,15 +11,12 @@ tar -xvf docker.tar.gz
 cd BrightID-Node-docker
 ```
 ### Configure BrightID-Node
-#### Generate EdDSA keypair
-There are several ways to generate an EdDSA key pair. An easy way is to use the `random` button on the [TweetNaCl.js box test interface](https://tweetnacl.js.org/#/box)
-#### Edit `config.env`
 ```sh
 nano config.env
 ```
 `BN_CONSENSUS_PRIVATE_KEY` is the private key for an address on the same network as `BN_CONSENSUS_INFURA_URL`. Make sure the address has enough ETH for gas to write operations to the blockchain. Any easy way to create an ethereum address and retrieve its private key is the [Vanity-ETH web interface](https://vanity-eth.tk/)
 
-`BN_WS_PUBLIC_KEY` and `BN_WS_PRIVATE_KEY` are an EdDSA keypair used to sign verifications.
+`BN_WS_PUBLIC_KEY` and `BN_WS_PRIVATE_KEY` are an EdDSA keypair used to sign verifications. There are several ways to generate an EdDSA key pair. An easy way is to use the `random` button on the [TweetNaCl.js box test interface](https://tweetnacl.js.org/#/box)
 
 `BN_WS_ETH_PRIVATE_KEY` is the private key for an address that is registered with the [BrightID smart contract](https://github.com/BrightID/BrightID-SmartContract) so that signed verifications can be sent to that contract.
 
@@ -55,4 +52,4 @@ http://localhost:3333/
 * "Queries" - explore the graph, and other collections with queries and visualizations
 * "Services"
   * API - shows the API endpoints for the BrightID web service
-  * Settings - configure settings for the BrightID web service (a subset of the variables in [config.env]())
+  * Settings - configure settings for the BrightID web service (which come from constants in [config.env](#configure-brightid-node))
