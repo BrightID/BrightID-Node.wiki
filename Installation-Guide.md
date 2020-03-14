@@ -12,12 +12,12 @@ cd BrightID-Node-docker
 ```
 ### Configure BrightID-Node
 #### Generate EdDSA keypair
-There are several ways to generate an EdDsa ke
-#### Commands
+There are several ways to generate an EdDSA key pair. An easy way is to use the `random` button on the [TweetNaCl.js box test interface](https://tweetnacl.js.org/#/box)
+#### Edit `config.env`
 ```sh
 nano config.env
 ```
-`BN_CONSENSUS_PRIVATE_KEY` is the private key for an address on the same network as `BN_CONSENSUS_INFURA_URL`. Make sure the address has enough ETH for gas to write operations to the blockchain.
+`BN_CONSENSUS_PRIVATE_KEY` is the private key for an address on the same network as `BN_CONSENSUS_INFURA_URL`. Make sure the address has enough ETH for gas to write operations to the blockchain. Any easy way to create an ethereum address and retrieve its private key is the [Vanity-ETH web interface](https://vanity-eth.tk/)
 
 `BN_WS_PUBLIC_KEY` and `BN_WS_PRIVATE_KEY` are an EdDSA keypair used to sign verifications.
 
@@ -39,11 +39,20 @@ sudo sysctl -w vm.max_map_count=4096000
 on a Linux host system. ArangoDB makes extensive use of memory mapped files. [More tuning settings for ArangoDB on Linux](https://docs.arangodb.com/3.4/Manual/Installation/LinuxOSConfiguration.html).
 ## Connect to ArangoDB GUI
 ### Create an SSH tunnel on your local machine
+Create a tunnel to any port you like. This example uses port `3333`.
+
 On your local machine that has SSH access to the server, run
 ```
 ssh -nNTL 3333:localhost:8529 <your-server-address> &
 ```
+### Browse to ArangoDB
 Now open a browser with the following address:
 ```
 http://localhost:3333/
 ```
+### Useful locations in the ArangoDB interface
+* "Collections" - shows all of the collections in the db
+* "Queries" - explore the graph, and other collections with queries and visualizations
+* "Services"
+  * API - shows the API endpoints for the BrightID web service
+  * Settings - configure settings for the BrightID web service (a subset of the variables in [config.env]())
