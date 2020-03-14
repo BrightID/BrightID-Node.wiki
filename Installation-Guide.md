@@ -52,4 +52,4 @@ http://localhost:3333/
 * "Queries" - explore the graph, and other collections with queries and visualizations
 * "Services"
   * API - shows the API endpoints for the BrightID web service
-  * Settings - configure settings for the BrightID web service (which come from constants in [config.env](#configure-brightid-node))
+  * Settings - configure settings for the BrightID web service (Can also be edited as constants in [config.env](#configure-brightid-node))
