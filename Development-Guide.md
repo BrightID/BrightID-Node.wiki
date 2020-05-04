@@ -60,7 +60,9 @@ The `brightid` service provide a public API with different endpoints for BrightI
 Under "Settings" in the both of `brightid` and `apply` services, turn on development mode using "Set Development."
 
 In the [$FOXX_APPS directory](#local-foxx-directory), navigate to the `_db\_system\brightid\APP` sub-directory.  Make changes to the javascript files, including tests.
+
 When a js file is (not required for tests) changed, update the `_db\_system\apply\APP` folder with the new changed js file and keep `apply` and `brightid` js files exactly the same.
+
 To run tests, go to "Settings" in the `brightid` service and click the beaker icon.  To test the API, go to "API".
 
 #### Testing changes in development mode
