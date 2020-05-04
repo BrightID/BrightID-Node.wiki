@@ -15,7 +15,7 @@ The following command will create a volume named "arangodb" to hold the DB files
 docker run -d -e ARANGO_NO_AUTH=1 -e ARANGO_STORAGE_ENGINE=rocksdb -p 8529:8529 -v arangodb:/var/lib/arangodb3 -v $FOXX_APPS:/var/lib/arangodb3-apps --name arango arangodb
 ```
 ## Restore DB from Dump
-In the https://github.com/BrightID/BrightID-Node/tree/master/db directory are the dumps of all the db collection schemas. Copy these into the [$FOXX_APPS directory](#local-foxx-directory). The `db` directory you just copied will be on the same level as the pre-existing `_db` directory.
+In the https://github.com/BrightID/BrightID-Node/tree/master/db directory, there is a `schema` directory that contains dumps of all the db collection schemas. Copy this `schema` directory into the [$FOXX_APPS directory](#local-foxx-directory) on the same level as the pre-existing `_db` directory.
 
 Enter the container by running 
 ```
@@ -25,13 +25,13 @@ Change directories
 ```
 cd /var/lib/arangodb3-apps
 ```
-You should see the `db` directory you just copied
+You should see the `schema` directory you just copied
 ```
 ls
 ```
 Run the following command to restore the collections.
 ```
-arangorestore db/dumps
+arangorestore schema
 ```
 It will prompt for a password; just hit `enter`. (The container was created with `ARANGO_NO_AUTH=1`.)
 
@@ -45,7 +45,7 @@ The following output doesn't indicate failure; move on to the next step.
 open http://localhost:8529 in your browser
 
 ### Foxx initial deployment
-Go to "Services" / "Add Service" / "Upload" and upload the zip file from https://github.com/BrightID/BrightID-Node/tree/master/web_services/foxx
+Go to "Services" / "Add Service" / "Upload" and upload the brightid_4.0.0.zip file from https://github.com/BrightID/BrightID-Node/tree/master/web_services/foxx
 
 For "Mount" use `/brightid`
 
@@ -60,8 +60,8 @@ In the [$FOXX_APPS directory](#local-foxx-directory), navigate to the `_db\_syst
 
 It's helpful to have three tabs open:
 1. http://localhost:8529/_db/_system/_admin/aardvark/index.html#logs
-1. http://localhost:8529/_db/_system/_admin/aardvark/index.html#service/%2Fbrightid open to the API tab for testing the API or the Settings tab for running tests
-1. http://localhost:8529/_db/_system/_admin/aardvark/index.html#service/%2Fbrightid
+1. http://localhost:8529/_db/_system/_admin/aardvark/index.html#service/%2Fbrightid* open to the API tab for testing the API or the Settings tab for running tests
+1. http://localhost:8529/_db/_system/brightid/ip
 
 Whenever you make a change, refresh the third tab so it will be picked up.  Then go to the second tab to test your change.  If something doesn't seem right, go to the first tab and check the log for errors.
 
