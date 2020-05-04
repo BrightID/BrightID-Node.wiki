@@ -45,31 +45,38 @@ The following output doesn't indicate failure; move on to the next step.
 open http://localhost:8529 in your browser
 
 ### Foxx initial deployment
-Go to "Services" / "Add Service" / "Upload" and upload the brightid_4.0.0.zip file from https://github.com/BrightID/BrightID-Node/tree/master/web_services/foxx
+Go to "Services", "Add Service" and "Upload" the brightid_4.0.0.zip file from https://github.com/BrightID/BrightID-Node/tree/master/web_services/foxx, and then "Install" the service and use `/brightid` as "Mount Point".
+Under "Settings" in the `brightid` service, set the required "ip" setting to "localhost".
+You should also upload and install apply_4.0.0.zip file from the same path in the same way and use `/apply` as "Mount Point".
 
-For "Mount" use `/brightid`
+### `brightid` vs `apply` foxx services
+The `brightid` service provide a public API with different endpoints for BrightID mobile clients, but the `apply` service provide internal API with a single endpoint for consensus service run by BrightID Node. Consensus service use the `apply` service to apply operations to the database after all the nodes in BrightID network reached consensus over the operation. To avoid redundancy in coding, both `brightid` and `apply` services share the same js modules and the only difference between them is that:
+1. `apply` has no test script (the operations.js test file in `brightid` test this service too)
+1. `apply` has a different `manifest.json` file
+1. The `manifest.json` for `apply` use `apply.js` as main script for specifying endpoints.
 
-Under "Settings" in the BrightID App, set the "ip*" setting to "localhost".
 
 ### Foxx app development
-Under "Settings" in the BrightID App, turn on development mode using "Set Development."
+Under "Settings" in the both of `brightid` and `apply` services, turn on development mode using "Set Development."
 
-In the [$FOXX_APPS directory](#local-foxx-directory), navigate to the `_db\_system\brightid\APP` sub-directory.  Make changes to the javascript files, including tests.  To run tests, go to "Settings" and click the beaker icon.  To test the API, go to "API".
+In the [$FOXX_APPS directory](#local-foxx-directory), navigate to the `_db\_system\brightid\APP` sub-directory.  Make changes to the javascript files, including tests.
+When a js file is (not required for tests) changed, update the `_db\_system\apply\APP` folder with the new changed js file and keep `apply` and `brightid` js files exactly the same.
+To run tests, go to "Settings" in the `brightid` service and click the beaker icon.  To test the API, go to "API".
 
 #### Testing changes in development mode
 
-It's helpful to have three tabs open:
-1. http://localhost:8529/_db/_system/_admin/aardvark/index.html#logs
+It's helpful to have two tabs open:
 1. http://localhost:8529/_db/_system/_admin/aardvark/index.html#service/%2Fbrightid* open to the API tab for testing the API or the Settings tab for running tests
-1. http://localhost:8529/_db/_system/brightid/ip
+1. http://localhost:8529/_db/_system/_admin/aardvark/index.html#logs
 
-Whenever you make a change, refresh the third tab so it will be picked up.  Then go to the second tab to test your change.  If something doesn't seem right, go to the first tab and check the log for errors.
+Whenever you make a change, restart "arango" container using `docker container restart arango`.  Then go to the first tab to test your change.  If something doesn't seem right, go to the second tab and check the log for errors.
 
 ### Pushing Foxx changes to Github
-1. Under "Settings" in the BrightID App, click "download" to download a .zip file.
+1. Under "Settings" for both `brightid` and `apply` services, click "download" to download .zip files.
 1. Navigate to your local clone of the https://github.com/BrightID/BrightID-Node/tree/master/web_services/foxx directory.
 1. Delete the existing `brightid_*` directory.
 1. Unzip the .zip file to create a new `brightid_*` directory.
+1. Replace old brightid_*.zip and apply_*.zip files with downloaded files.
 1. Commit and push to Github.
 
 ## Running a test server
