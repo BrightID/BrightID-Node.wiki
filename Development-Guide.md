@@ -14,26 +14,6 @@ The following command will create a volume named "arangodb" to hold the DB files
 ```sh
 docker run -d -e ARANGO_NO_AUTH=1 -e ARANGO_STORAGE_ENGINE=rocksdb -p 8529:8529 -v arangodb:/var/lib/arangodb3 -v $FOXX_APPS:/var/lib/arangodb3-apps --name arango arangodb
 ```
-## Restore DB from Dump
-In the https://github.com/BrightID/BrightID-Node/tree/master/db directory, there is a `schema` directory that contains dumps of all the db collection schemas. Copy this `schema` directory into the [$FOXX_APPS directory](#local-foxx-directory) on the same level as the pre-existing `_db` directory.
-
-Enter the container by running 
-```
-docker exec -it arango /bin/sh
-```
-Change directories
-```
-cd /var/lib/arangodb3-apps
-```
-You should see the `schema` directory you just copied
-```
-ls
-```
-Run the following command to restore the collections.
-```
-arangorestore --import-data false schema
-```
-It will prompt for a password; just hit `enter`. (The container was created with `ARANGO_NO_AUTH=1`.)
 
 ## ArangoDB web interface
 open http://localhost:8529 in your browser
