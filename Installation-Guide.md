@@ -24,8 +24,15 @@ nano config.env
 ### Pull and run BrightID Docker images
 ```sh
 docker-compose pull
+INIT_BRIGHTID_DB=1 docker-compose up -d
+```
+`INIT_BRIGHTID_DB=1` should only be used first time you are initializing the node as it preload the database by the latest backup of the official node. To upgrade the node when newer version released, you should only stop the node and start it again (without initializing database) using following commands:
+```sh
+docker-compose pull
+docker-compose stop
 docker-compose up -d
 ```
+
 ## Configure firewall
 Port 80 needs to be exposed for clients. Ports 8529 and 3000 are used internally by BrightID-Node, but should not be exposed.
 ## System tuning
