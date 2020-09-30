@@ -10,7 +10,7 @@ git pull
 git checkout docker
 git checkout master docker-compose.yml
 git checkout master config.env
-git checkout master web_services
+git checkout master web_services/nginx.conf
 git commit -m "Describe what was changed"
 git push
 ```
