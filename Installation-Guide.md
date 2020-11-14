@@ -20,6 +20,9 @@ nano config.env
 
 `BN_WS_IP` is the node's public IP and will be automatically retrieved from an online service if left blank.
 ### Pull and run BrightID Docker images
+To be able to use `docker pull` you should have an account on [docker.com](https://docker.com). After creating account and logging in, go to [here](https://hub.docker.com/settings/security) and create a new access token. Then use the `docker login --username <username>` and enter your access token as password. If you got `Error saving credentials` error, you may be able to solve that by `sudo apt install gnupg2 pass`. You can start pulling BrightID containers after logging in.
+
+
 ```sh
 docker-compose pull
 INIT_BRIGHTID_DB=1 docker-compose up -d
