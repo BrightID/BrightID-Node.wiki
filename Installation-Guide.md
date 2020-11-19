@@ -14,11 +14,19 @@ cd BrightID-Node-docker
 ```sh
 nano config.env
 ```
-`BN_CONSENSUS_PRIVATE_KEY` is the private key for an address on the same network as `BN_CONSENSUS_INFURA_URL`. Make sure the address has enough ETH for gas to write operations to the blockchain. Any easy way to create an ethereum address and retrieve its private key is through the [Vanity-ETH web interface](https://vanity-eth.tk/).
+
+`BN_WS_IP` is the node's public IP and will be automatically retrieved from an online service if left blank.
+
+`BN_CONSENSUS_PRIVATE_KEY` is the private key for an IDChain address. Make sure the address has enough Eidi for gas to write operations to IDChain. An easy way to create an ethereum address and retrieve its private key is through the [Vanity-ETH web interface](https://vanity-eth.tk/).
 
 `BN_WS_PUBLIC_KEY` and `BN_WS_PRIVATE_KEY` are an EdDSA keypair used to sign verifications. There are several ways to generate an EdDSA key pair. An easy way is to use the `random` button on the [TweetNaCl.js sign test interface](https://tweetnacl.js.org/#/sign).
 
-`BN_WS_IP` is the node's public IP and will be automatically retrieved from an online service if left blank.
+`BN_WS_ETH_PRIVATE_KEY` is the private key for an Ethereum address that is used to sign verifications for ethereum smart contracts. An easy way to create an ethereum address and retrieve its private key is through the [Vanity-ETH web interface](https://vanity-eth.tk/).
+
+`BN_UPDATER_SP_INFURA_URL` is an infura API url and should be set to `wss://mainnet.infura.io/ws/v3/{INFURA_PROJECT_ID}` where `INFURA_PROJECT_ID` is an Infura ethereum project id. If you create an [Infura](https://infura.io) account, and an [Ethereum project](https://infura.io/dashboard/ethereum) under that account, you can find the project id under `settings` tab of the project.
+
+
+
 ### Pull and run BrightID Docker images
 To be able to use `docker pull` you should have an account on [docker.com](https://docker.com). After creating account and logging in, go to [here](https://hub.docker.com/settings/security) and create a new access token. Then use the `docker login --username <username>` and enter your access token as password. If you got `Error saving credentials` error, you may be able to solve that by `sudo apt install gnupg2 pass`. You can start pulling BrightID containers after logging in.
 
