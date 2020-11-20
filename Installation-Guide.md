@@ -5,7 +5,7 @@ The purpose of this guide is to help BrightID users install and run a new Bright
 ### Minimum Requirements:
 - 1 processor core
 - 2GB RAM
-- 10GB free storage space for pulling docker images and database volume
+- 10GB free storage space for pulling docker images and creating database volume
 
 ### Download BrightID-Node-docker release
 ```sh
