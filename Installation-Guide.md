@@ -17,7 +17,11 @@ nano config.env
 
 `BN_WS_IP` is the node's public IP and will be automatically retrieved from an online service if left blank.
 
-`BN_CONSENSUS_PRIVATE_KEY` is the private key for an IDChain address. Make sure the address has enough Eidi for gas to write operations to IDChain. An easy way to create an ethereum address and retrieve its private key is through the [Vanity-ETH web interface](https://vanity-eth.tk/).
+When running a local node for testing purpose, `BN_WS_IP` should be set to local ip address which can be found by running `$ hostname -I | awk '{print $1}'` in console.
+
+`BN_CONSENSUS_PRIVATE_KEY` is the private key for an ethereum address. An easy way to create an ethereum address and retrieve its private key is through the [Vanity-ETH web interface](https://vanity-eth.tk/). Make sure the address has enough Eidi (IDChain native token) for gas to write operations to IDChain. Eidi tokens can be freely claimed from [this faucet](https://idchain.one/begin). 
+
+When running a local node for testing purpose, you need the address to have Eidi only if you want to connect a mobile client to your test node and send operations to test network.
 
 `BN_WS_PUBLIC_KEY` and `BN_WS_PRIVATE_KEY` are an EdDSA keypair used to sign verifications. There are several ways to generate an EdDSA key pair. An easy way is to use the `random` button on the [TweetNaCl.js sign test interface](https://tweetnacl.js.org/#/sign).
 
@@ -25,7 +29,7 @@ nano config.env
 
 `BN_UPDATER_SP_INFURA_URL` is an infura API url and should be set to `wss://mainnet.infura.io/ws/v3/{INFURA_PROJECT_ID}` where `INFURA_PROJECT_ID` is an Infura ethereum project id. If you create an [Infura](https://infura.io) account, and an [Ethereum project](https://infura.io/dashboard/ethereum) under that account, you can find the project id under `settings` tab of the project.
 
-
+When running a local node for testing purpose, you should also update `BN_CONSENSUS_TO_ADDRESS` to `0xb1d04A87FdcdB3aAe3dBc846948F25Bd34411e6a` which is the BrightID test network address.
 
 ### Pull and run BrightID Docker images
 To be able to use `docker pull` you should have an account on [docker.com](https://docker.com). After creating account and logging in, go to [here](https://hub.docker.com/settings/security) and create a new access token. Then use the `docker login --username <username>` and enter your access token as password. If you got `Error saving credentials` error, you may be able to solve that by `sudo apt install gnupg2 pass`. You can start pulling BrightID containers after logging in.
@@ -44,6 +48,7 @@ docker-compose up -d
 
 ## Configure firewall
 Port 80 needs to be exposed for clients. Ports 8529 and 3000 are used internally by BrightID-Node, but should not be exposed.
+
 ## System tuning
 Consider running
 ```
