@@ -1,6 +1,12 @@
 The purpose of this guide is to help BrightID users install and run a new BrightID-Node.
 
 ## Docker install/setup:
+
+### Minimum Requirements:
+- 1 processor core
+- 2GB RAM
+- 10GB free storage space for pulling docker images and database volume
+
 ### Download BrightID-Node-docker release
 ```sh
 wget https://github.com/BrightID/BrightID-Node/archive/docker.tar.gz
