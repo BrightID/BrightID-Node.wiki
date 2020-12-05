@@ -19,9 +19,9 @@ docker run -d -e ARANGO_NO_AUTH=1 -e ARANGO_STORAGE_ENGINE=rocksdb -p 8529:8529 
 open http://localhost:8529 in your browser
 
 ### Foxx initial deployment
-Go to "Services", "Add Service" and "Upload" the brightid_4.0.0.zip file from https://github.com/BrightID/BrightID-Node/tree/master/web_services/foxx, and then "Install" the service and use `/brightid` as "Mount Point".
+Go to "Services", "Add Service" and "Upload" the brightid_5.zip file from https://github.com/BrightID/BrightID-Node/tree/master/web_services/foxx, and then "Install" the service and use `/brightid` as "Mount Point".
 Under "Settings" in the `brightid` service, set the required "ip" setting to "localhost".
-You should also upload and install apply_4.0.0.zip file from the same path in the same way and use `/apply` as "Mount Point".
+You should also upload and install apply_5.zip file from the same path in the same way and use `/apply` as "Mount Point".
 
 ### "brightid" vs "apply" foxx services
 The `brightid` service provides a public API with different endpoints for BrightID mobile clients, but the `apply` service provides an internal API with a single endpoint for consensus service run by BrightID Node.
