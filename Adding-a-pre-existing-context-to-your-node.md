@@ -62,11 +62,13 @@ $ssh -nNTL 3333:localhost:8529 <your-server-address>
 and then access the web interface from `localhost:3333`.
 
 Open `Collections` from left menu and open `contexts` collection. Use `+` to add a new document to this collection. Enter the context name as `_key`. The context should have following format:
-```{
+```
+{
   "collection": "context-<the-context-name>",
   "idsAsHex": true,
   "linkAESKey": "radom-unique-aes-key"
-}```
+}
+```
 - `idsAsHex` should be set to true if contextIds are hex strings like ethereum addresses.
 - `linkAESKey` is a secret key that used to encrypt and decrypt `Link ContextId` requests and shared between all nodes supporting a context. You should get that from the owner of the node you get the links dump from.
 
