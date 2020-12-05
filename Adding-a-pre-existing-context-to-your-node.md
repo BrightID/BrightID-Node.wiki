@@ -10,7 +10,7 @@ $ curl -w "\n" http://<your-server-address>/brightid/v5/state
 
 Your node is synced if `lastProcessedBlock` from first step is equal to `Total blocks` from second step.
 
-#### 2) Stop consensus_receiver service on your node
+#### 2) Stop `consensus_receiver` service on your node
 To ensure that you will not miss contextIds that are linked between getting links collection dump and restoring it in next steps, stop `consensus_receiver` on your node before starting to generate dump by:
 ```sh
 $ cd BrightID-Node-docker
