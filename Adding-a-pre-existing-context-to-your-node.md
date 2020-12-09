@@ -66,7 +66,7 @@ Open `Collections` from left menu and open `contexts` collection. Use `+` to add
 {
   "collection": "context-<the-context-name>",
   "idsAsHex": true,
-  "linkAESKey": "radom-unique-aes-key"
+  "linkAESKey": "random-unique-aes-key"
 }
 ```
 - `idsAsHex` should be set to true if contextIds are hex strings like ethereum addresses.
