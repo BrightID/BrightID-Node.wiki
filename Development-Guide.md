@@ -14,8 +14,8 @@ The following command will create a volume named "arangodb" to hold the DB files
 ```sh
 docker run -d -e ARANGO_NO_AUTH=1 -e ARANGO_STORAGE_ENGINE=rocksdb -p 8529:8529 -v arangodb:/var/lib/arangodb3 -v $FOXX_APPS:/var/lib/arangodb3-apps --name arango arangodb
 ```
-#### upgrading arangodb while preserving data
-If you're already developing locally and want to upgrade arangodb to the latest version, just append `--database.auto-upgrade true` to the end of the above `docker run` command. The container will exit immediately after upgrading the database volumes. Use `docker rm arango` to remove the container, then re-run the `docker run` above command without `--database.auto-upgrade true` at the end.
+#### Upgrading arangodb while preserving data
+If you're already developing locally and want to upgrade arangodb to the latest version, just append `--database.auto-upgrade true` to the end of the above `docker run` command. The container will exit immediately after upgrading the database volumes. Use `docker rm arango` to remove the container, then re-run the above `docker run` command without `--database.auto-upgrade true`.
 
 ## ArangoDB web interface
 open http://localhost:8529 in your browser
