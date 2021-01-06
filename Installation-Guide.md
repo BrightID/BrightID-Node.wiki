@@ -45,7 +45,7 @@ docker-compose pull
 docker-compose up -d
 ```
 
-### Upgrading node
+### Upgrade
 If [BrightID-Node-docker](#Download-BrightID-Node-docker-release) is not updated, nodes can be upgraded by pulling and running new images.
 
 ```sh
@@ -55,7 +55,7 @@ docker-compose up -d
 
 If new [BrightID-Node-docker](#Download-BrightID-Node-docker-release) is released, you should [download](#Download-BrightID-Node-docker-release), [extract](#Extract-and-change-directory) and [configure](#Configure-BrightID-Node) node again before pulling and running new images. Same configurations that used to configure previous version of `config.env` can be used to configure the new one.
 
-### Re-initializing node
+### Re-initialize
 
 The node database is initialized by fetching the latest hourly backup of official BrightID node (node.brightid.org) when you run the node for the first time. Pulling new images and running them in upgrade process will not re-initialize the node. The node database can be re-initialized using the following command when your node was down for a long time or there are other problems.
 
