@@ -2,7 +2,7 @@ The purpose of this guide is to help BrightID users install and run a new Bright
 
 ## Docker install/setup:
 
-### Minimum Requirements:
+### Minimum requirements:
 - 1 processor core
 - 2GB RAM
 - 10GB free storage space for pulling docker images and creating database volume
