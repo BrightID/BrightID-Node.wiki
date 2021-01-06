@@ -57,7 +57,7 @@ If new [BrightID-Node-docker](#Download-BrightID-Node-docker-release) is release
 
 ### Re-initialize
 
-The node database is initialized by fetching the latest hourly backup of official BrightID node (node.brightid.org) when you run the node for the first time. Pulling new images and running them in upgrade process will not re-initialize the node. The node database can be re-initialized using the following command when your node was down for a long time or there are other problems.
+The node database is initialized by fetching the latest hourly backup of [official BrightID node](http://node.brightid.org/brightid/v5/state) when you run the node for the first time. Pulling new images and running them in upgrade process will not re-initialize the node. The node database can be re-initialized using the following command when your node was down for a long time or there are other problems.
 
 ```sh
 INIT_BRIGHTID_DB=1 docker-compose up -d
