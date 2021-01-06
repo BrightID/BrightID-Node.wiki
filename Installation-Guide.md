@@ -40,21 +40,28 @@ When running a local node for testing purpose, you should also update `BN_CONSEN
 ### Pull and run BrightID Docker images
 To be able to use `docker pull` you should have an account on [docker.com](https://docker.com). After creating account and logging in, go to [here](https://hub.docker.com/settings/security) and create a new access token. Then use the `docker login --username <username>` and enter your access token as password. If you got `Error saving credentials` error, you may be able to solve that by `sudo apt install gnupg2 pass`. You can start pulling BrightID containers after logging in.
 
+```sh
+docker-compose pull
+docker-compose up -d
+```
+
+### Upgrading node
+If [BrightID-Node-docker](#Download-BrightID-Node-docker-release) is not updated, nodes can be upgraded by pulling and running new images.
 
 ```sh
 docker-compose pull
 docker-compose up -d
 ```
 
+If new [BrightID-Node-docker](#Download-BrightID-Node-docker-release) is released, you should [download](#Download-BrightID-Node-docker-release), [extract](#Extract-and-change-directory) and [configure](#Configure-BrightID-Node) node again before pulling and running new images. Same configurations that used to configure previous version of `config.env` can be used to configure the new one.
+
 ### Re-initializing node
 
-You can re-initialize the node with:
+The node database is initialized by fetching the latest hourly backup of official BrightID node (node.brightid.org) when you run the node for the first time. Pulling new images and running them in upgrade process will not re-initialize the node. The node database can be re-initialized using the following command when your node was down for a long time or there are other problems.
 
 ```sh
 INIT_BRIGHTID_DB=1 docker-compose up -d
 ```
-
-This fetches latest hourly backup of official BrightID node (node.brightid.org) and starts syncing by reading operations sent after that backup from IDChain.
 
 ## Configure firewall
 Port 80 needs to be exposed for clients. Ports 8529 and 3000 are used internally by BrightID-Node, but should not be exposed.
