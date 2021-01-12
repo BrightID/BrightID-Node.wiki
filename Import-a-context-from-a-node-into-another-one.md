@@ -10,20 +10,14 @@ $ brightid admin set-passcode --context <context> --passcode <passcode>
 Done
 ```
 
-#### 2) Stop the node
+#### 2) Stop the `consensus_receiver`
 
-To ensure that the new node will not miss contextIds that are linked while importing the context, its admin should stop the node before importing.
+To ensure that the new node will not miss contextIds that are linked while importing the context, its admin should stop the `consensus_receiver` service before importing.
 
 ```
 $ cd BrightID-Node-docker
-$ docker-compose stop
+$ docker-compose stop consensus_receiver
 Stopping brightid-node_consensus_receiver_1 ... done
-Stopping brightid-node_consensus_sender_1   ... done
-Stopping brightid-node_scorer_1             ... done
-Stopping brightid-node_ws_1                 ... done
-Stopping brightid-node_updater_1            ... done
-Stopping brightid-node_db_1                 ... done
-Stopping brightid-node_web_1                ... done
 ```
 
 #### 3) Import the context
@@ -38,17 +32,17 @@ Importing context ...
 Done
 ```
 
-#### 4) Start the node
-The node should be started after importing the context using:
+#### 4) Restarting the node
+The node should be restarted after importing the context to start `consensus_receiver` again and also enable `ws` service load the new imported collections.
 
 ```
 $ cd BrightID-Node-docker
-$ docker-compose up -d
-Starting brightid-node_web_1     ... done
-Starting brightid-node_db_1  ... done
-Starting brightid-node_updater_1 ... done
-Starting brightid-node_ws_1      ... done
-Starting brightid-node_scorer_1             ... done
-Starting brightid-node_consensus_sender_1   ... done
-Starting brightid-node_consensus_receiver_1 ... done
+$ docker-compose restart
+Restarting brightid-node_consensus_receiver_1 ... done
+Restarting brightid-node_consensus_sender_1   ... done
+Restarting brightid-node_scorer_1             ... done
+Restarting brightid-node_ws_1                 ... done
+Restarting brightid-node_updater_1            ... done
+Restarting brightid-node_db_1                 ... done
+Restarting brightid-node_web_1                ... done
 ```
