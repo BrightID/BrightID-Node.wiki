@@ -32,7 +32,7 @@ Importing context ...
 Done
 ```
 
-#### 4) Restarting the node
+#### 4) Restart the node
 The node should be restarted after importing the context to start `consensus_receiver` again and also enable `ws` service load the new imported collections.
 
 ```
