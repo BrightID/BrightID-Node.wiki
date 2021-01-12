@@ -4,6 +4,12 @@ To import a context from a node that currently hosts contextIds linked under tha
 
 The admin of the node that currently hosts context should use [brightid cli](https://github.com/BrightID/brightid-cli#set-passcode) to set a one time passcode on the context to authorize the new node request for getting context info, and share this passcode with the admin of the new node.
 
+```sh
+$ sudo pip3 install brightidcli
+$ brightid admin set-passcode --context <context> --passcode <passcode>
+Done
+```
+
 #### 2) Stop `consensus_receiver`
 
 To ensure that the new node will not miss contextIds that are linked while importing context, its admin should stop `consensus_receiver` 
