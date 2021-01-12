@@ -10,15 +10,20 @@ $ brightid admin set-passcode --context <context> --passcode <passcode>
 Done
 ```
 
-#### 2) Stop `consensus_receiver`
+#### 2) Stop the node
 
-To ensure that the new node will not miss contextIds that are linked while importing context, its admin should stop `consensus_receiver` 
- before importing the context.
+To ensure that the new node will not miss contextIds that are linked while importing context, its admin should stop the node before importing the context.
 
 ```
 $ cd BrightID-Node-docker
-$ docker-compose stop consensus_receiver
-Stopping brightid-node-docker_consensus_receiver_1 ... done
+$ docker-compose stop
+Stopping brightid-node_consensus_receiver_1 ... done
+Stopping brightid-node_consensus_sender_1   ... done
+Stopping brightid-node_scorer_1             ... done
+Stopping brightid-node_ws_1                 ... done
+Stopping brightid-node_updater_1            ... done
+Stopping brightid-node_db_1                 ... done
+Stopping brightid-node_web_1                ... done
 ```
 
 #### 3) Import context
@@ -33,9 +38,17 @@ Importing context ...
 Done
 ```
 
-#### 4) Start `consensus_receiver`
-`consensus_receiver` should be started after importing context using:
+#### 4) Start the node
+The node should be started after importing context using:
+
 ```
 $ cd BrightID-Node-docker
-$ docker-compose start consensus_receiver
+$ docker-compose up -d
+Starting brightid-node_web_1     ... done
+Starting brightid-node_db_1  ... done
+Starting brightid-node_updater_1 ... done
+Starting brightid-node_ws_1      ... done
+Starting brightid-node_scorer_1             ... done
+Starting brightid-node_consensus_sender_1   ... done
+Starting brightid-node_consensus_receiver_1 ... done
 ```
