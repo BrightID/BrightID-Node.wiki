@@ -12,7 +12,7 @@ Done
 
 #### 2) Stop the node
 
-To ensure that the new node will not miss contextIds that are linked while importing context, its admin should stop the node before importing the context.
+To ensure that the new node will not miss contextIds that are linked while importing the context, its admin should stop the node before importing.
 
 ```
 $ cd BrightID-Node-docker
@@ -26,8 +26,8 @@ Stopping brightid-node_db_1                 ... done
 Stopping brightid-node_web_1                ... done
 ```
 
-#### 3) Import context
-The admin of new node should use [brightid cli](https://github.com/BrightID/brightid-cli#import-context) to import the context into the node.
+#### 3) Import the context
+The admin of the new node should use [brightid cli](https://github.com/BrightID/brightid-cli#import-context) to import the context into the node.
 
 ```
 $ sudo pip3 install brightidcli
@@ -39,7 +39,7 @@ Done
 ```
 
 #### 4) Start the node
-The node should be started after importing context using:
+The node should be started after importing the context using:
 
 ```
 $ cd BrightID-Node-docker
