@@ -62,9 +62,8 @@ docker-compose logs -f <service-name>
 ```
 `/state` endpoint from the API can also be be queried to get some key variables like `lastProcessedBlock` as the number of the last block that `consensus_receiver` processed its operations or `verificationsBlock` as the number of the last block that `scorer` processed and calculated verifications based on.
 This endpoint can be queried using:
-```
+```sh
 curl http://<your-server-address>/brightid/v5/state
-{"data":{"lastProcessedBlock":4505475,"verificationsBlock":4505280,"initOp":0,"sentOp":0}
 ```
 When the node is synced, `lastProcessedBlock` should be equal to the total number of IDChain blocked that can be checked from [here](https://explorer.idchain.one/). `verificationsBlock` should also be updated in 240 blocks intervals if `scorer` is active.
  
