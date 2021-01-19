@@ -51,16 +51,23 @@ After pulling images, the node can be started using:
 docker-compose up -d
 ```
 
-### Checking node logs
+### Checking logs and state
 The node logs can be checked using:
 ```sh
 docker-compose logs -f
 ```
-BrightID node consists of `db`, `ws`, `consensus_receiver`, `consensus_sender`, `updater` and `web` services. Each service logs can also be independently check using:
+BrightID node consists of `db`, `ws`, `consensus_receiver`, `consensus_sender`, `updater` and `web` services. Each service logs can also be independently checked using:
 ```sh
 docker-compose logs -f <service-name>
 ```
-
+`/state` endpoint from the API can also be be queried to get some key variables like `lastProcessedBlock` as the number of the last block that `consensus_receiver` processed its operations or `verificationsBlock` as the number of the last block that `scorer` processed and calculated verifications based on.
+This endpoint can be queried using:
+```
+curl http://<your-server-address>/brightid/v5/state
+{"data":{"lastProcessedBlock":4505475,"verificationsBlock":4505280,"initOp":0,"sentOp":0}
+```
+When the node is synced, `lastProcessedBlock` should be equal to the total number of IDChain blocked that can be checked from [here](https://explorer.idchain.one/). `verificationsBlock` should also be updated in 240 blocks intervals if `scorer` is active.
+ 
 ### Upgrade
 If [BrightID-Node-docker](#Download-BrightID-Node-docker-release) is not updated, nodes can be upgraded by pulling and running new images.
 
