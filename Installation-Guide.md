@@ -51,7 +51,7 @@ After pulling images, the node can be started using:
 docker-compose up -d
 ```
 
-### Checking logs and state
+### Check logs and state
 The node logs can be checked using:
 ```sh
 docker-compose logs -f
