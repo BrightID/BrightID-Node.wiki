@@ -37,12 +37,28 @@ When running a local node for testing purpose, you need the address to have Eidi
 
 When running a local node for testing purpose, you should also update `BN_CONSENSUS_TO_ADDRESS` to `0xb1d04A87FdcdB3aAe3dBc846948F25Bd34411e6a` which is the BrightID test network address.
 
-### Pull and run BrightID Docker images
+### Pull BrightID Docker images
 To be able to use `docker pull` you should have an account on [docker.com](https://docker.com). After creating account and logging in, go to [here](https://hub.docker.com/settings/security) and create a new access token. Then use the `docker login --username <username>` and enter your access token as password. If you got `Error saving credentials` error, you may be able to solve that by `sudo apt install gnupg2 pass`. You can start pulling BrightID containers after logging in.
 
 ```sh
 docker-compose pull
+```
+
+### Start BrightID node
+After pulling images, the node can be started using:
+
+```sh
 docker-compose up -d
+```
+
+### Checking node logs
+The node logs can be checked using:
+```sh
+docker-compose logs -f
+```
+BrightID node consists of `db`, `ws`, `consensus_receiver`, `consensus_sender`, `updater` and `web` services. Each service logs can also be independently check using:
+```sh
+docker-compose logs -f <service-name>
 ```
 
 ### Upgrade
