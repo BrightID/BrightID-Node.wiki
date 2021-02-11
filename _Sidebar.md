@@ -1,4 +1,4 @@
-* [Integrating with BrightID (Api spec, guides)](https://dev.brightid.org)
+* [API spec, integration guides](https://dev.brightid.org)
 * [Node Installation Guide](https://github.com/BrightID/BrightID-Node/wiki/Installation-Guide)
 * [BrightID node development](https://github.com/BrightID/BrightID-Node/wiki/Development-Guide)
 * [Git branching guide](https://github.com/BrightID/BrightID/wiki/Git-Branching-Guide)
