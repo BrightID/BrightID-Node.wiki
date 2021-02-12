@@ -72,6 +72,7 @@ If [BrightID-Node-docker](#Download-BrightID-Node-docker-release) is not updated
 
 ```sh
 docker-compose pull
+docker-compose stop
 docker-compose up -d
 ```
 
