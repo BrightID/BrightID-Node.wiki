@@ -86,6 +86,13 @@ The node database is initialized by fetching the latest hourly backup of [offici
 INIT_BRIGHTID_DB=1 docker-compose up -d
 ```
 
+### Upgrade db
+If the release includes arangodb version upgrade, following command should be run after stopping old containers and before running new ones to upgrade data in volumes using a temporary container.
+
+```sh
+docker-compose run --rm db arangod --database.auto-upgrade
+```
+
 ## Configure firewall
 Port 80 needs to be exposed for clients. Ports 8529 and 3000 are used internally by BrightID-Node, but should not be exposed.
 
