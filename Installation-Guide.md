@@ -1,4 +1,4 @@
-The purpose of this guide is to help BrightID users install and run a new BrightID-Node.
+**Important:** Operators should follow the [node-operator discord channel](https://discord.gg/FPQjA5uCv6) or [keybase](https://keybase.io/team/brightid) #node channel for critical updates.
 
 ## Docker install/setup:
 
