@@ -4,7 +4,7 @@
 
 See the [Dappnode guide](https://github.com/BrightID/BrightID-Node/blob/master/README_dappnode.md).
 
-## Docker install/setup:
+## Docker install/setup
 
 ### Minimum requirements:
 - 1 processor core
