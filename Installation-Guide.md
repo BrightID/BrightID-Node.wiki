@@ -1,5 +1,9 @@
 **Important:** Operators should follow the [node-operator discord channel](https://discord.gg/FPQjA5uCv6) or [keybase](https://keybase.io/team/brightid) #node channel for critical updates.
 
+## DappNode setup
+
+See the [Dappnode guide](https://github.com/BrightID/BrightID-Node/blob/master/README_dappnode.md).
+
 ## Docker install/setup:
 
 ### Minimum requirements:
