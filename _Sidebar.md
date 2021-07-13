@@ -5,3 +5,5 @@
 * [Bounties](https://github.com/BrightID/BrightID/wiki/Bounties)
 * [Importing a context from one node to another](https://github.com/BrightID/BrightID-Node/wiki/Import-a-context-from-a-node-into-another-one)
 * [Tagging a new Docker release](https://github.com/BrightID/BrightID-Node/wiki/Tagging-a-new-Docker-release)
+* [BrightID Node v6 Changelog](https://github.com/BrightID/BrightID-Node/wiki/BrightID-Node-v6-Changelog)
+
