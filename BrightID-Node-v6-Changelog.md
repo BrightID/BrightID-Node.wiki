@@ -1,10 +1,10 @@
 This document explains the new features and updates in the BrightID Node API v6.
 
-# Blind signatures
+## Blind signatures
 
 There used to be a potential privacy concern when a BrightID node operator had access to mapping of contextIds to brightids of users. By using blind signatrues there is no linkage between brightids and contextIds on nodes anymore, although users identified by an appId can still be verified as unique.
 
-## Verification
+### Verification
 
 In this new approach, clients generate a unique id per app, blind it and send it to the node to be signed. Nodes check if they did not sign a request for this user for this app before, sign the blinded id and deliver the signature to the client.
 
@@ -12,7 +12,7 @@ To enable apps that can not verify blind signatures (like Ethereum smart contrac
 
 [Partially blind WI-Schnorr signature scheme](https://github.com/christoftorres/WI-SchnorrJS) is used to implement this new app integration approach as follow:
 
-### 1st step
+#### 1st step
 
 As soon as users achieve apps' required verifications, the client automatically gets public part of WI-Schnorr params by sending json representation of `{app, roundedTimestamp, verification}` as `info` to the node by calling `GET /verifications/blinded/public`.
 
@@ -28,7 +28,7 @@ As soon as users achieve apps' required verifications, the client automatically 
 
 Applications may have an expiration period to enforce users to renew their verification by getting new blind signatures in each period. `roundedTimestamp` is the current timestamp that is rounded to app's required precision and added to the `info` to enable clients getting a new signature in each period.
 
-### 2nd step
+#### 2nd step
 
 When the client gets the public part of WI-Schnorr (response of step 1), it creates a challenge and query `GET /verifications/blinded/sig/{id}` to get blinded form of signature which will be used by the client to generate the final unblinded signature.
 
@@ -46,7 +46,7 @@ When the client gets the public part of WI-Schnorr (response of step 1), it crea
   |----------------|-----------------------------------------------------------------------------------|-----------|
   |response        |WI-Schnorr server response that will be used by client to generate final signature |string     |
 
-### 3rd step
+#### 3rd step
 
 When a user wants to use an app, the app generates and shares an appId with the client. The client asks the node to link the client generated uid in the past with the app generated appId using `POST /verifications/{app}/{appId}` endpoint.
 
@@ -64,7 +64,7 @@ When a user wants to use an app, the app generates and shares an appId with the 
 
 There is no linkage between the brightid and the uid because the node singed blinded representation of the uid in the previous step. So linking appId with uid in this step will not reveal the brightid of the verified user for the node operator.
 
-### 4th step
+#### 4th step
 
 Apps can use `GET /verifications/{app}/{appId}` to query all signed verifications for the user using app generated appId as the identifier from the node.
 
@@ -92,7 +92,7 @@ In v6 apps can define multiple verifications that they want and querying this en
   |publicKey       |the node's public key                                      |string     |
 
 
-## Sponsorship
+### Sponsorship
 
 In this new approach, clients generate a message with the brightid, blind and share it with the apps to be signed. Apps sign the blinded message and send it to the clients to sponsor users. Clients unblind the signature and send the `Sponsor` operation with unblinded apps' signature.
 
@@ -105,7 +105,7 @@ In this new approach, clients generate a message with the brightid, blind and sh
   |sig       |unblinded signature of Chaum's blind signature schema using deterministic json representation of `{name: 'Sponsor', id, app, timestamp, v: 6}` as message |
 
 
-# Family groups
+## Family groups
 
 Family groups are introduced in version 6 as new type of group.
 
@@ -116,11 +116,11 @@ Vouches to the family groups can be considered as a strong connection from vouch
 
 The concept of a "Family Group" can help to solve the small-scale Sybil attack problem. small-scale Sybil attacks become much less likely as long as honest users understand the rules of family groups.
 
-## Creating family groups
+### Creating family groups
 
 Users can create a family group using `Add Group` operation and setting `family` as `type`. The creator of the group will be the `head` of the family.
 
-## Change the family head
+### Change the family head
 
 Admins can change the head of the family groups using `Change Family Head` operation.
 
@@ -131,7 +131,7 @@ Admins can change the head of the family groups using `Change Family Head` opera
   |group     |the unique id of the family group                                              |
   |sig       |representation of operation object signed by admin represented by id           |
 
-## Vouch for a family group
+### Vouch for a family group
 
 Eligible users can vouch for a family group using `Vouch Family Group` operation.
 
@@ -142,7 +142,7 @@ Eligible users can vouch for a family group using `Vouch Family Group` operation
   |sig       |representation of operation object signed by the head user represented by id |
 
 
-## Query family groups to vouch for
+### Query family groups to vouch for
 
 Clients can use `GET /users/{id}/groupsToVouch` to get a list of family groups that users can vouch for and notify them to evaluate the groups and vouch for them.
 
@@ -154,7 +154,7 @@ Clients can use `GET /users/{id}/groupsToVouch` to get a list of family groups t
   |----------------|---------------------------------------------------|-----------|
   |groups          |list of family groups which the user can vouch for |array      |
 
-# Founding groups by a single user
+## Founding groups by a single user
 
 In version 6, users can create groups independently and groups do not need to have 3 founders. The creator of the group should be able to invite as many users as he/she wishes to the group after choosing the group name, photo and type in the early founding stage.
 Based on this update, `id2`, `id3`, `inviteData2` and `inviteData3` properties are removed from `Add Group` operation.
@@ -167,11 +167,11 @@ Based on this update, `id2`, `id3`, `inviteData2` and `inviteData3` properties a
   |type      |type of the group                                                                               |
   |sig       |representation of operation object signed by the creator of group represented by id1            |
 
-# Querying users' information
+## Querying users' information
 
 The `GET /users/{id}` is deprecated and independent sub-endpoints are added to query different information about users.
 
-## Memberships
+### Memberships
 
 Group memberships of a user can not be accessed from `groups` property of old general endpoint anymore and clients should query `GET /users/{id}/memberships` to get this information.
 
@@ -187,7 +187,7 @@ The response is an array of memberships with following properties:
   |timestamp            |the timestamp when user joined the group |array      |
 
 
-## Invites
+### Invites
 
 Invites of a user can be queried using `GET /users/{id}/invites`.
 
@@ -205,11 +205,11 @@ The response is a list of invites with following properties:
   |data              |the group AES key encrypted for signingKey of the invitee   |string     |
   |sig               |epresentation of operation object signed by the inviter     |string     |
 
-## Connections
+### Connections
 
 `reportReason` is added to the connection objects in response of `GET /users/{id}/connections/{direction}`.
 
-## Profile
+### Profile
 
 In version 6, the response of querying `GET /users/{id}/profile/{requestor}` is changed.
 
@@ -231,21 +231,21 @@ In version 6, the response of querying `GET /users/{id}/profile/{requestor}` is 
     |activeBefore                  |milliseconds until inactivation        |
 
 
-# Querying groups' information
+## Querying groups' information
 
 In version 6, the response object of querying `GET /groups/{id}` is changed.
 `eligibles`, `founders` and `isNew` properties are deprecated and removed. `invites` also changed to have following properties:
 
-    | invite property | Description                                              |
-    |-----------------|----------------------------------------------------------|
-    |id               |unique identifier of invite                               |
-    |group            |unique identifier of the group that invitee is invited to |
-    |inviter          |brightid of inviter                                       |
-    |invitee          |brightid of invitee                                       |
-    |timestamp        |timestamp when the user was invited                       |
-    |data             |encrypted version of the AES key that group name and photo uploaded to `url` encrypted with' + 'invitee should first decrypt this data with his/her signingKey and then fetch data in `url` and decrypt that using the AES key'|
+  | invite property | Description                                              |
+  |-----------------|----------------------------------------------------------|
+  |id               |unique identifier of invite                               |
+  |group            |unique identifier of the group that invitee is invited to |
+  |inviter          |brightid of inviter                                       |
+  |invitee          |brightid of invitee                                       |
+  |timestamp        |timestamp when the user was invited                       |
+  |data             |encrypted version of the AES key that group name and photo uploaded to `url` encrypted with' + 'invitee should first decrypt this data with his/her signingKey and then fetch data in `url` and decrypt that using the AES key'|
 
-# Querying apps` information
+## Querying apps' information
 
 In version 6, following properties are added to the response object of `GET /apps/{app}` and `GET /apps`:
   - `verifications` is a list of verifications that apps use.
@@ -255,7 +255,7 @@ In version 6, following properties are added to the response object of `GET /app
   - `sponsorPublicKey` is the public part of the key pair that the app uses to sign sponsor requests.
   - `nodeUrl` is the url of the node that the app uses to query verification from.
 
-# Other deprecated operations
+## Other deprecated operations
 
   - `Add Connection` is deprecated and `Connect` can be used instead.
   - `Remove Connection` is deprecated and `Connect` can be used with `reported` level instead.
@@ -263,7 +263,7 @@ In version 6, following properties are added to the response object of `GET /app
   - `Set Signing Key` is renamed to `Social Recovery`.
   - `Link ContextId` is deprecated.
 
-# Other deprecated endpoints
+## Other deprecated endpoints
 
   - `GET /verifications/{app}` is deprecated.
   - `PUT /testblocks/{app}/{action}/{contextId}` is deprecated.
