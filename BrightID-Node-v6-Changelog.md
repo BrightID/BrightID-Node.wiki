@@ -133,7 +133,7 @@ Admins can change the head of the family groups using `Change Family Head` opera
 
 ### Vouch for a family group
 
-Eligible users can vouch for a family group using `Vouch Family Group` operation.
+Eligible users can vouch for a family group using `Vouch Family` operation.
 
   | Property | Description                                                                 |
   |----------|-----------------------------------------------------------------------------|
@@ -144,7 +144,7 @@ Eligible users can vouch for a family group using `Vouch Family Group` operation
 
 ### Query family groups to vouch for
 
-Clients can use `GET /users/{id}/groupsToVouch` to get a list of family groups that users can vouch for and notify them to evaluate the groups and vouch for them.
+Clients can use `GET /users/{id}/familiesToVouch` to get a list of family groups that users can vouch for and notify them to evaluate the groups and vouch for them.
 
   | Path parameter | R / O   | Description             | Data type |
   |----------------|---------|-------------------------|-----------|
@@ -152,7 +152,7 @@ Clients can use `GET /users/{id}/groupsToVouch` to get a list of family groups t
 
   | Response item  | Description                                       | Data type |
   |----------------|---------------------------------------------------|-----------|
-  |groups          |list of family groups which the user can vouch for |array      |
+  |families          |list of family groups which the user can vouch for |array      |
 
 ## Founding groups by a single user
 
