@@ -230,6 +230,7 @@ In version 6, the response of querying `GET /users/{id}/profile/{requestor}` is 
     |activeAfter                   |milliseconds until activation          |
     |activeBefore                  |milliseconds until inactivation        |
 
+    adding recovery connections to this endpoint enables clients to show list of recovery connections of users' connections in the profile screen of each connection beside mutual connections and groups. This enables users to ask their friends who are recovery connections of them when they forget that. Also adding `activeAfter` and `activeBefore` properties enables clients to show when a recovery connection will be activated or become inactive. Clients can use this endpoint to show list of recovery connections either for users themselves or for their connections.
 
 ## Querying groups' information
 
