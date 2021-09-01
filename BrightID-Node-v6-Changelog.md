@@ -107,22 +107,22 @@ In this new approach, clients generate a message with the brightid, blind and sh
 
 ## Family groups
 
-Family groups are introduced in version 6 as new type of group.
+Family groups are introduced in version 6 as a new type of group.
 
-Each user is allowed to be member of at most one family group and be the head of at most one other family group. Only parents and siblings can be members of the family group. Users can join a family group only if they have "already known" or stronger connection levels with all current members of the group.
-Outside users which have "already known" or stronger connection level with all members of a family group can vouch for the family group. These users get notifications on their clients to vouch groups they already know all of their members after all the invited family members join the group.
+Each user is allowed to be a member of at most one family group and be the head of some other family groups. Only parents and siblings can be members of the family group. Users can join a family group only if they have "already known" or stronger connection levels with all current members of the group.
+Outside users which have "already known" or stronger connection level with all members of a family group can vouch for the family group. These users get notifications on their clients to vouch for groups they already know all of their members after the head set.
 
-Vouches to the family groups can be considered as a strong connection from voucher to all of the group members. This type of connection is one-way, trust flows from the outside person to the members of the family group.
+Vouches to the family groups can be considered as a strong connection from vouchers to all of the group members. This type of connection is one-way, trust flows from the outside person to the members of the family group.
 
 The concept of a "Family Group" can help to solve the small-scale Sybil attack problem. small-scale Sybil attacks become much less likely as long as honest users understand the rules of family groups.
 
 ### Creating family groups
 
-Users can create a family group using `Add Group` operation and setting `family` as `type`. The creator of the group will be the `head` of the family.
+Users can create a family group using the `Add Group` operation and setting `family` as `type`.
 
-### Change the family head
+### Set the family head
 
-Admins can change the head of the family groups using `Change Family Head` operation.
+Admins can set / change the head of the family groups using the `Set Family Head` operation.
 
   | Property | Description                                                                   |
   |----------|-------------------------------------------------------------------------------|
@@ -131,13 +131,24 @@ Admins can change the head of the family groups using `Change Family Head` opera
   |group     |the unique id of the family group                                              |
   |sig       |representation of operation object signed by admin represented by id           |
 
+### Convert general groups to family groups
+
+Admins can convert general groups to family groups using the `Convert To Family` operation.
+
+  | Property | Description                                                                   |
+  |----------|-------------------------------------------------------------------------------|
+  |id        |the brightid of one of the current admins of the group                         |
+  |head      |the brightid of the member who will be the head                                |
+  |group     |the unique id of the group                                                     |
+  |sig       |representation of operation object signed by admin represented by id           |
+
 ### Vouch for a family group
 
-Eligible users can vouch for a family group using `Vouch Family` operation.
+Eligible users can vouch for a family group using the `Vouch Family` operation.
 
   | Property | Description                                                                 |
   |----------|-----------------------------------------------------------------------------|
-  |id        |the brightid of the user who is vouching the family group                    |
+  |id        |the brightid of the user who is vouching for the family group                    |
   |group     |the unique id of the group                                                   |
   |sig       |representation of operation object signed by the head user represented by id |
 
@@ -152,7 +163,7 @@ Clients can use `GET /users/{id}/familiesToVouch` to get a list of family groups
 
   | Response item  | Description                                       | Data type |
   |----------------|---------------------------------------------------|-----------|
-  |families          |list of family groups which the user can vouch for |array      |
+  |families        |list of family groups which the user can vouch for |array      |
 
 ## Founding groups by a single user
 
