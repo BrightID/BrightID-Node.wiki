@@ -25,15 +25,11 @@ cd BrightID-Node-docker
 nano config.env
 ```
 
-`BN_WS_IP` is the node's public IP and will be automatically retrieved from an online service if left blank.
-
-When running a local node for testing purpose, `BN_WS_IP` should be set to local ip address which can be found by running `$ hostname -I | awk '{print $1}'` in console.
-
 `BN_CONSENSUS_PRIVATE_KEY` is the private key for an ethereum address. An easy way to create an ethereum address and retrieve its private key is through the [Vanity-ETH web interface](https://vanity-eth.tk/). Make sure the address has enough Eidi (IDChain native token) for gas to write operations to IDChain. Eidi tokens can be freely claimed from [this faucet](https://idchain.one/begin). 
 
 When running a local node for testing purpose, you need the address to have Eidi only if you want to connect a mobile client to your test node and send operations to test network.
 
-`BN_WS_PUBLIC_KEY` and `BN_WS_PRIVATE_KEY` are an EdDSA keypair used to sign verifications. There are several ways to generate an EdDSA key pair. An easy way is to use the `random` button on the [TweetNaCl.js sign test interface](https://tweetnacl.js.org/#/sign).
+`BN_WS_PRIVATE_KEY` is the private key of an EdDSA keypair used to sign verifications. There are several ways to generate an EdDSA key pair. An easy way is to use the `random` button on the [TweetNaCl.js sign test interface](https://tweetnacl.js.org/#/sign).
 
 `BN_WS_ETH_PRIVATE_KEY` is the private key for an Ethereum address that is used to sign verifications for ethereum smart contracts. An easy way to create an ethereum address and retrieve its private key is through the [Vanity-ETH web interface](https://vanity-eth.tk/).
 
