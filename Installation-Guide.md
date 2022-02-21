@@ -17,7 +17,7 @@ wget https://github.com/BrightID/BrightID-Node/archive/refs/tags/docker.tar.gz
 ```
 ### Extract and change directory
 ```sh
-tar -xvf BrightID-Node-docker.tar.gz
+tar -xvf docker.tar.gz
 cd BrightID-Node-docker
 ```
 ### Configure BrightID-Node
