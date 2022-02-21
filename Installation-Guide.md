@@ -13,11 +13,11 @@ See the [Dappnode guide](https://github.com/BrightID/BrightID-Node/blob/master/R
 
 ### Download BrightID-Node-docker release
 ```sh
-wget https://github.com/BrightID/BrightID-Node/archive/docker.tar.gz
+wget https://github.com/BrightID/BrightID-Node/archive/refs/tags/docker.tar.gz
 ```
 ### Extract and change directory
 ```sh
-tar -xvf docker.tar.gz
+tar -xvf BrightID-Node-docker.tar.gz
 cd BrightID-Node-docker
 ```
 ### Configure BrightID-Node
