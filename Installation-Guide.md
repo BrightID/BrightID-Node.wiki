@@ -24,6 +24,7 @@ cd BrightID-Node-docker
 ```sh
 nano config.env
 ```
+If a setting already has a value, that is the default value and it can be left as-is. If the setting is left blank, it requires the node operator to generate and then supply the value. The following is a list of parameters the node operator needs to supply.
 
 `BN_CONSENSUS_PRIVATE_KEY` is the private key for an ethereum address. An easy way to create an ethereum address and retrieve its private key is through the [Vanity-ETH web interface](https://vanity-eth.tk/). Make sure the address has enough Eidi (IDChain native token) for gas to write operations to IDChain. Eidi tokens can be freely claimed from [this faucet](https://idchain.one/begin). 
 
