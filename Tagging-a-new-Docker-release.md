@@ -8,7 +8,7 @@ git pull
 2. Merge the latest changes to release files into the `docker` branch.
 ```
 git checkout --track origin/docker
-git checkout master docker-compose.yml config.env web/brightid-nginx.conf
+git checkout master docker-compose.yml config.env web/brightid-nginx.conf web/index.html
 git commit -m "Describe what was changed"
 git push
 ```
