@@ -40,6 +40,9 @@ This is the private key for an Ethereum address that is used to sign verificatio
 #### `BN_UPDATER_MAINNET_WSS`
 This is an infura (or other wss) API url and should be set to `wss://mainnet.infura.io/ws/v3/{INFURA_PROJECT_ID}` where `INFURA_PROJECT_ID` is an Infura ethereum project id. If you create an [Infura](https://infura.io) account, and an [Ethereum project](https://infura.io/dashboard/ethereum) under that account, you can find the project id under `settings` tab of the project.
 
+#### Optional settings
+
+##### `BN_CONSENSUS_TO_ADDRESS`
 When running a local node for testing purpose, you should also update `BN_CONSENSUS_TO_ADDRESS` to `0xb1d04A87FdcdB3aAe3dBc846948F25Bd34411e6a` which is the BrightID test network address.
 
 ### Pull BrightID Docker images
