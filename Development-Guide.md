@@ -26,7 +26,7 @@ Under "Settings" in the `brightid` service, set the required "ip" setting to "lo
 You should also upload and install apply5.zip file from the same path in the same way and use `/apply` as "Mount Point".
 
 ### "brightid" vs "apply" foxx services
-The `brightid` service provides a public API with different endpoints for BrightID mobile clients, but the `apply` service provides an internal API with a single endpoint for consensus service run by BrightID Node.
+The `brightid` service provides a public API with different endpoints for BrightID mobile clients, but the `apply` service provides an internal API with a single endpoint for use by the consensus service run by the BrightID Node.
 
 Consensus service use the `apply` service to apply operations to the database after all the nodes in BrightID network reached consensus over the operation. To avoid redundancy in coding, both `brightid` and `apply` services share the same js modules and the only difference between them is that:
 
