@@ -21,9 +21,11 @@ If you're already developing locally and want to upgrade arangodb to the latest 
 open http://localhost:8529 in your browser
 
 ### Foxx initial deployment
-Go to "Services", "Add Service" and "Upload" the brightid5.zip and brightid6.zip files from https://github.com/BrightID/BrightID-Node/tree/master/web_services/foxx, and then "Install" the service and use `/brightid` as "Mount Point".
-Under "Settings" in the `brightid` service, set the required "ip" setting to "localhost".
-You should also upload and install apply5.zip file from the same path in the same way and use `/apply` as "Mount Point".
+Go to "Services", "Add Service" and "Upload" the brightid5.zip file from https://github.com/BrightID/BrightID-Node/tree/master/web_services/foxx, and then "Install" the service and use `/brightid5` as "Mount Point".
+
+Upload and install apply5.zip file from the same path in the same way and use `/apply5` as "Mount Point".
+
+Repeat this for brightid6.zip (`/brightid6`) and apply6.zip (`/apply6`).
 
 ### "brightid" vs "apply" foxx services
 The `brightid` service provides a public API with different endpoints for BrightID mobile clients, but the `apply` service provides an internal API with a single endpoint for use by the consensus service run by the BrightID Node.
