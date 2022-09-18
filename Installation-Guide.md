@@ -8,7 +8,7 @@ See the [Dappnode guide](https://github.com/BrightID/BrightID-Node/blob/master/R
 
 ### Minimum requirements:
 - 2 processor core
-- 2GB RAM
+- 4GB RAM
 - 10GB free storage space for pulling docker images and creating database volume
 
 ### Download BrightID-Node-docker release
