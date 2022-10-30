@@ -43,7 +43,7 @@ When running a local node for testing purpose, you should also update `BN_CONSEN
 _The following private keys are automatically generated when `BN_SEED` is configured, but they can optionally be configured manually too._
 
 ##### `BN_CONSENSUS_PRIVATE_KEY`
-This is the private key for an ethereum address. An easy way to create an ethereum address and retrieve its private key is through the [Vanity-ETH web interface](https://vanity-eth.tk/).
+This is the private key for an ethereum address.
 
 ##### `BN_WS_PRIVATE_KEY`
 This is the private key of an EdDSA keypair used to sign verifications. There are several ways to generate an EdDSA key pair. An easy way is to use the `random` button on the [TweetNaCl.js sign test interface](https://tweetnacl.js.org/#/sign).
