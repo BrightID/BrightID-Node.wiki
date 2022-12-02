@@ -4,6 +4,10 @@
 
 See the [Dappnode guide](https://github.com/BrightID/BrightID-Node/blob/master/README_dappnode.md).
 
+## HTTPS
+
+See the [guide for setting up HTTPS for your BrightID node](https://github.com/BrightID/BrightID-Node/wiki/Setting-up-HTTPS-for-a-BrightID-Node).
+
 ## Docker install/setup
 
 ### Minimum requirements:
