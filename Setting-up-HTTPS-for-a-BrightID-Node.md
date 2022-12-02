@@ -15,7 +15,6 @@ There are various ways to set up an SSL reverse proxy in front of a BrightID Nod
 sudo apt-get install nginx certbot python3-certbot-nginx
 ```
 4. Configure your reverse proxy. Here is an example nginx configuration.
-
 ```
 server {
         server_name aura-node.brightid.org;
@@ -29,8 +28,9 @@ server {
         }
 }
 ```
-    1. Restart nginx (e.g. `systemctl restart nginx`)
-5. Run certbot 
+  * Then restart `nginx` (e.g. `systemctl restart nginx`)
+
+5. Run `certbot` 
 ```
 sudo certbot --nginx -d aura-node.brightid.org
 ```
