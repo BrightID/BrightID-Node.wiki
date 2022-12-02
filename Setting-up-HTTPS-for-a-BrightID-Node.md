@@ -2,11 +2,7 @@ There are various ways to set up an SSL reverse proxy in front of a BrightID Nod
 
 1. Get a domain name (sub-domains work).  (This example uses `aura-node.brightid.org`).
     1. Configure the DNS to point the domain or sub-domain to your node's ip address.
-2. Change the port for BrightID node docker to use port 8080 (so our reverse proxy can use port 80 as certbot expects)
-```
-cd ~/BrightID-Node-docker/web
-```
-edit `brightid-nginx.conf` to replace the existing `listen` directive with
+2. Change the port for BrightID node docker to use port 8080 (so our reverse proxy can use port 80 as certbot expects). Edit `~/BrightID-Node-docker/web/brightid-nginx.conf` to replace the existing `listen` directive with
 ```
         listen 127.0.0.1:8080;
 ```
