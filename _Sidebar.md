@@ -1,5 +1,6 @@
 * [API Spec & Integration](https://dev.brightid.org)
 * [Node Installation Guide](https://github.com/BrightID/BrightID-Node/wiki/Installation-Guide)
+* [Setting up HTTPS for a BrightID Node](https://github.com/BrightID/BrightID-Node/wiki/Setting-up-HTTPS-for-a-BrightID-Node)
 * [BrightID node development](https://github.com/BrightID/BrightID-Node/wiki/Development-Guide)
 * [Git branching guide](https://github.com/BrightID/BrightID/wiki/Git-Branching-Guide)
 * [Bounties](https://github.com/BrightID/BrightID/wiki/Bounties)
