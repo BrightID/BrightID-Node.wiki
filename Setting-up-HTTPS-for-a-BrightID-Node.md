@@ -1,7 +1,11 @@
 There are various ways to set up an SSL reverse proxy in front of port 80.  One way is to use nginx and certbot.
 
 1. First you will need a domain name.  (This example uses `aura-node.brightid.org`).
-2. Configure your reverse proxy. Here is an example nginx configuration.
+2. Install `nginx` `certbot` and `python-certbot-nginx`
+```
+sudo apt-get install nginx certbot python-certbot-nginx
+```
+3. Configure your reverse proxy. Here is an example nginx configuration.
 
 ```
 server {
@@ -18,7 +22,7 @@ server {
 ```
 3. Run certbot 
 ```
-certbot --nginx -d aura-node.brightid.org
+sudo certbot --nginx -d aura-node.brightid.org
 ```
 
 See also [this guide from nginx and certbot](https://www.nginx.com/blog/using-free-ssltls-certificates-from-lets-encrypt-with-nginx/).
