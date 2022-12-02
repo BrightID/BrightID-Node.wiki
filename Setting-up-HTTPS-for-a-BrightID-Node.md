@@ -28,9 +28,9 @@ server {
         }
 }
 ```
-  * Then restart `nginx` (e.g. `systemctl restart nginx`)
+  * Then restart nginx (e.g. `systemctl restart nginx`)
 
-5. Run `certbot` 
+5. Run certbot 
 ```
 sudo certbot --nginx -d aura-node.brightid.org
 ```
