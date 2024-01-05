@@ -38,23 +38,31 @@ Consensus service use the `apply` service to apply operations to the database af
 
 
 ### Foxx app development
+
+#### Settings
+
 Under "Settings" in the both of `brightid` and `apply` services, turn on development mode using "Set Development."
 
-In the [$FOXX_APPS directory](#local-foxx-directory), navigate to the `_db\_system\brightid\APP` sub-directory.  Make changes to the javascript files, including tests.
+Configure the node settings. You can do this as described in the [installation guide](https://github.com/BrightID/BrightID-Node/wiki/Installation-Guide#configure-brightid-node). Specifically you will need to set `BN_SEED` `operationsTimeWindow` `operationsLimit` and `appsOperationsLimit`. 
 
-When a js file is (not required for tests) changed, update the `_db\_system\apply\APP` folder with the new changed js file and keep `apply` and `brightid` js files exactly the same.
+#### Editing
 
-To run tests, go to "Settings" in the `brightid` service and click the beaker icon.  To test the API, go to "API".
+In the [$FOXX_APPS directory](#local-foxx-directory), navigate to the `_db\_system\brightid\APP` sub-directory. Make changes to the javascript files, including tests. Changes will be hot loaded so you can see them in the app immediately.
+
+Update the `_db\_system\apply\APP` folder with the newly changed js file to keep `apply` and `brightid` js files exactly the same (except for test files).
 
 #### Testing changes in development mode
+
+To run tests, go to "Settings" in the `brightid` service and click the beaker icon.  To test the API, go to "API".
 
 It's helpful to have two tabs open:
 1. http://localhost:8529/_db/_system/_admin/aardvark/index.html#service/%2Fbrightid* open to the API tab for testing the API or the Settings tab for running tests
 1. http://localhost:8529/_db/_system/_admin/aardvark/index.html#logs
 
-Whenever you make a change, restart "arango" container using `docker container restart arango`.  Then go to the first tab to test your change.  If something doesn't seem right, go to the second tab and check the log for errors.
+Whenever you make a change, restart the "arango" container using `docker container restart arango`.  Then go to the first tab to test your change.  If something doesn't seem right, go to the second tab and check the log for errors.
 
 ### Pushing Foxx changes to Github
+
 1. Under "Settings" for both `brightid` and `apply` services, click "download" to download .zip files.
 1. Navigate to your local clone of the https://github.com/BrightID/BrightID-Node/tree/master/web_services/foxx directory.
 1. Delete the existing `brightid_*` directory.
