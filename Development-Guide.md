@@ -43,7 +43,13 @@ Consensus service use the `apply` service to apply operations to the database af
 
 Under "Settings" in the both of `brightid` and `apply` services, turn on development mode using "Set Development."
 
-Configure the node settings. You can do this as described in the [installation guide](https://github.com/BrightID/BrightID-Node/wiki/Installation-Guide#configure-brightid-node). Specifically you will need to set `BN_SEED` `operationsTimeWindow` `operationsLimit` and `appsOperationsLimit`. 
+Configure the node settings. You can do this as described in the [installation guide](https://github.com/BrightID/BrightID-Node/wiki/Installation-Guide#configure-brightid-node). Specifically you will need to set `BN_SEED` `operationsTimeWindow` `operationsLimit` and `appsOperationsLimit`. These can be set in the `config.env` file or under "Settings" in the fox services of the ArangoDB interface.
+
+##### Default Values
+- `BN_SEED`: you can create a random Nacl keypair [here](https://tweetnacl.js.org/#/sign) and use the base64 representation of the public key as a secure seed phrase.
+- `operationsTimeWindow`: 900
+- `operationsLimit`: 60
+- `appsOperationsLimit`: 500 
 
 #### Editing
 
