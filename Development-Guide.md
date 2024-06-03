@@ -34,7 +34,7 @@ Consensus service use the `apply` service to apply operations to the database af
 
 1. `apply` doesn't have tests folder (the `tests/operations.js` in `brightid` test this service too)
 1. `apply` has a different `manifest.json` file
-1. The `manifest.json` for `apply` use `apply.js` as main script for specifying endpoints
+1. The `manifest.json` for `apply` uses `apply.js` as the main script for specifying endpoints
 
 
 ### Foxx app development
