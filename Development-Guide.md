@@ -65,7 +65,7 @@ It's helpful to have two tabs open:
 1. http://localhost:8529/_db/_system/_admin/aardvark/index.html#service/%2Fbrightid* open to the API tab for testing the API or the Settings tab for running tests
 1. http://localhost:8529/_db/_system/_admin/aardvark/index.html#logs
 
-Whenever you make a change, restart the "arango" container using `docker container restart arango`.  Then go to the first tab to test your change.  If something doesn't seem right, go to the second tab and check the log for errors.
+Go to the first tab to test your change. If there aren't any test results, go to the second tab and check the log for errors.
 
 ### Pushing Foxx changes to Github
 
