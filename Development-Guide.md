@@ -73,7 +73,7 @@ Go to the first tab to test your change. If there aren't any test results, go to
 1. Navigate to your local clone of the https://github.com/BrightID/BrightID-Node/tree/master/web_services/foxx directory.
 1. Delete the existing `brightid_*` directory.
 1. Unzip the .zip file to create a new `brightid_*` directory.
-1. Replace old brightid_*.zip and apply_*.zip files with downloaded files.
+1. Replace old brightid_*.zip and apply_*.zip files with downloaded files. You might have to rename the file. For example, if the file downloaded from Foxx is `brightid6_6.17.2.zip` rename it to `brightid6.zip` to match what's in Github.
 1. Commit and push to Github.
 
 ## Running a test server
