@@ -35,7 +35,7 @@ server {
 sudo certbot --nginx -d aura-node.brightid.org
 ```
 
-6. Edit your nginx server configuration file to use 308 instead of 301 redirects (to preserve HTTP POST verbs)
+6. Edit your nginx server configuration to use 308 instead of 301 redirects (to preserve HTTP POST verbs)
 
 Replace `301` with `308` and remove the first `# managed by Certbot` comment
 
